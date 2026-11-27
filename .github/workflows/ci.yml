@@ -81,7 +81,7 @@ jobs:
         run: docker build --platform linux/amd64 -t awg-switcher:ci .
       - name: Browser smoke test on an empty volume
         run: |
-          npm install --no-save --no-package-lock playwright@1.55.0
+          npm install --no-save --no-package-lock playwright@1.65.1
           npx playwright install --with-deps chromium
           node tests/browser-smoke.mjs
       - name: Container license inventory
