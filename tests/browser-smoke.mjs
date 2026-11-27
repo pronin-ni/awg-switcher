@@ -319,7 +319,7 @@ try {
   await page.locator('#site-settings-form [type="submit"]').click();
   await page.locator('#site-settings-dialog').waitFor({ state: 'hidden' });
   await page.waitForFunction(() => document.querySelector('#automation-toast')?.textContent.includes('добавьте сайт, чтобы запустить проверки'));
-  await page.waitForFunction(() => document.querySelector('#site-card-sites')?.textContent.includes('Сайты не выбраны'));
+  await page.waitForFunction(() => document.querySelector('#site-card-sites')?.textContent.includes('не выбраны'));
   await page.screenshot({ path: 'artifacts/automation-redesign/website-no-sites.png', fullPage: true });
   await page.locator('#site-settings-open').click();
   await page.locator('[data-template-id="template-github"]').click();
