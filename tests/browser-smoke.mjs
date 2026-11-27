@@ -238,7 +238,7 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.screenshot({ path: 'artifacts/automation-redesign/desktop.png', fullPage: true });
-  if (!(await page.locator('#site-next-check').textContent()).includes('выключены')) throw new Error('disabled website checks do not show disabled schedule state');
+  if (!(await page.locator('#site-next-check').textContent()).includes('Добавьте сайты, чтобы включить проверки')) throw new Error('empty Website Monitor does not explain that sites must be selected before checks can run');
   if (!(await page.locator('#site-last-run').textContent()).includes('Ещё не проверялся')) throw new Error('empty Website Monitor timestamp was rendered as a date');
   if (!(await page.locator('#pool-last-run').textContent()).includes('Ещё не запускалось')) throw new Error('empty replenishment timestamp was rendered as a date');
   const actualReadiness = await page.evaluate(() => {
