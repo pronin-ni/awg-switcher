@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine3.23@sha256:8a5046497cda39860b832ffdbe8dd66018a0f05bb01352f533a36e7e2ced66a0 AS wireproxy-build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS wireproxy-build
 ARG WIREPROXY_VERSION=2.1.0
 ARG WIREPROXY_COMMIT=02588433b6328171b594d76f3f16bd3404258a83
 RUN apk add --no-cache git \
@@ -14,7 +14,7 @@ FROM --platform=$BUILDPLATFORM alpine:3.22@sha256:2e0b81d60597f449baa56dc25d3553
 ARG CA_CERTIFICATES_VERSION=20261020-r0
 RUN apk add --no-cache "ca-certificates-bundle=${CA_CERTIFICATES_VERSION}"
 
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine3.23@sha256:8a5046497cda39860b832ffdbe8dd66018a0f05bb01352f533a36e7e2ced66a0 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS build
 ARG APP_VERSION=dev
 WORKDIR /src
 COPY go.mod go.sum* ./

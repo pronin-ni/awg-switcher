@@ -5,7 +5,7 @@
 ## Completed checks
 
 - AWG Switcher original code is explicitly MIT-licensed in `LICENSE`.
-- Exact `awg-wireproxy` v2.1.0 annotated tag resolves to commit `02588433b6328171b594d76f3f16bd3404258a83`; its ISC license and upstream copyrights are retained. The Dockerfile now builds from that exact source commit using Go 1.27.3, rather than shipping the upstream prebuilt binary (which was built with vulnerable Go 1.27.1). The tag remains unsigned; the commit is verified explicitly during build.
+- Exact `awg-wireproxy` v2.1.0 annotated tag resolves to commit `02588433b6328171b594d76f3f16bd3404258a83`; its ISC license and upstream copyrights are retained. The Dockerfile now builds from that exact source commit using Go 1.27.4, rather than shipping the upstream prebuilt binary (which was built with vulnerable Go 1.27.1). The tag remains unsigned; the commit is verified explicitly during build.
 - The wireproxy source build pins security updates `golang.org/x/net v0.62.0` and `golang.org/x/crypto v0.58.0` without changing engine version. `govulncheck` reports no reachable vulnerabilities in `./cmd/wireproxy`; Trivy still reports the legacy OpenPGP advisory because its module-level detector does not establish whether that package is linked. This finding remains documented for review.
 - Exact AmneziaWG Go dependency v3.1.20260828 resolves to `b5928efb6ca19f0153958460c3d141f04abc5c2e`; the MIT license text is bundled.
 - Go dependency licenses were inventoried for the Linux/amd64 source graph with `google/go-licenses v1.6.0`; reports are in `licenses/go-modules.csv` and `licenses/wireproxy-go-modules.csv`. All required license files are copied to `/usr/share/licenses/awg-switcher/` in the image recipe.
@@ -17,7 +17,7 @@
 
 ## Remaining blockers / risks
 
-1. The upstream wireproxy tag is unsigned (`verified=false`). Docker verifies the exact commit and compiles from its source using the pinned Go 1.27.3 toolchain, but the unsigned-tag authenticity risk remains.
+1. The upstream wireproxy tag is unsigned (`verified=false`). Docker verifies the exact commit and compiles from its source using the pinned Go 1.27.4 toolchain, but the unsigned-tag authenticity risk remains.
 2. The feature candidate was built for Linux/amd64, exercised in local Docker E2E, scanned with Syft/Trivy, and tested on the isolated VPS with two real profiles, real-profile UI import, failover and recovery. `image-sbom.cdx.json` contains 26 license-mapped components. Trivy reports `GO-2026-5932` twice (once per Go binary) for `golang.org/x/crypto v0.58.0`; no fixed version is reported, and `govulncheck` identifies no reachable call path. The advisory is specifically for the unused, unmaintained `golang.org/x/crypto/openpgp` packages; retain this finding for security review. GitHub Actions run `41287868835` passed both jobs at `afa7174`; GHCR publication was skipped by design.
 3. Real `.conf` secrets are present in ignored `creds/` and remain untouched. Gitleaks detected only three generic-key patterns in those ignored files; a sanitized source tree and all Git history scanned with zero findings. `.gitignore` and `.dockerignore` exclude `creds/`; never force-add those files. Rotate keys if they were ever published elsewhere.
 4. Alpine APK package signature/index validation is built into the package manager. The CA bundle's licensing data and package version are pinned; individual certificate-authority terms have not been reviewed.

@@ -1,6 +1,6 @@
 # Dependency and provenance inventory
 
-Versions below are pinned by upstream module metadata or a release tag. The Docker build fetches the wireproxy v2.1.0 source tag, verifies commit `02588433b6328171b594d76f3f16bd3404258a83`, and compiles it with the pinned Go 1.27.3 toolchain. The upstream tag is unsigned.
+Versions below are pinned by upstream module metadata or a release tag. The Docker build fetches the wireproxy v2.1.0 source tag, verifies commit `02588433b6328171b594d76f3f16bd3404258a83`, and compiles it with the pinned Go 1.27.4 toolchain. The upstream tag is unsigned.
 
 | Component | Version/commit | License | Copyright/provenance | Usage | Obligations | Audit status |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ Versions below are pinned by upstream module metadata or a release tag. The Dock
 | gvisor.dev/gvisor | v0.0.0-20261009044828-bd481cb16efb | Apache-2.0 | Google and contributors; bundled license | wireproxy dependency | Preserve license and any upstream NOTICE (none found at module root) | `go-licenses` Linux/amd64 inventory |
 | suah.dev/protect | v1.2.4 | ISC | qbit contributors | wireproxy dependency | Retain ISC notices | `go-licenses` Linux/amd64 inventory |
 | kernel.org/libcap/psx | v1.2.77 | BSD-3-Clause OR GPL-2.0-only | libcap/psx contributors | Linux Landlock syscall support in wireproxy dependency tree | Select BSD-3-Clause option; retain complete dual-license text and BSD notices. GPL option is not selected. | Manually inspected SPDX `BSD-3-Clause OR GPL-2.0-only`; do not treat automated GPL-only classification as the full license expression |
-| Go standard library/runtime | Go 1.27.3 | BSD-3-Clause | The Go Authors | Compiled into both Go executables | Reproduce Go copyright, conditions and disclaimer | Text included at `licenses/GO-LICENSE`; 1.27.3 includes fixes for advisories affecting Go 1.27.1 |
+| Go standard library/runtime | Go 1.27.4 | BSD-3-Clause | The Go Authors | Compiled into both Go executables | Reproduce Go copyright, conditions and disclaimer | Text included at `licenses/GO-LICENSE`; includes the Go 1.27.4 security fixes |
 | Alpine build stages | Alpine 3.22 and 3.23, amd64 OCI digests pinned in `Dockerfile` | Mixed (build-only) | Alpine contributors | Build tools and CA bundle source | Build stage not shipped; package notices still recorded | Digest-pinned Linux/amd64 Docker build passed |
 | Mozilla-derived CA bundle | Alpine `ca-certificates-bundle=20261020-r0` from Alpine v3.22/x86_64 | `MPL-2.0 AND MIT` per Alpine APKINDEX/APKBUILD; individual CA certificate terms may also apply | Mozilla and individual certificate authorities; Alpine packaging copyright | Root trust data copied into runtime image | Preserve license texts/notices; do not modify the covered bundle | Pinned version included in image and license texts bundled; individual CA terms remain unreviewed |
 
