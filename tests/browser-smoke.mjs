@@ -193,8 +193,16 @@ try {
   await page.waitForFunction(() => document.querySelector('#profile-list .profile-row .profile-name')?.textContent === 'backup');
   await clickProfileMenuAction(page.locator('#profile-list .profile-row').first(), 'toggle');
   console.log('SMOKE: profile disable/enable');
+  await page.waitForFunction(async () => {
+    const profiles = await (await fetch('/api/profiles')).json();
+    return profiles.find(profile => profile.name === 'backup')?.state === 'DISABLED';
+  });
   await clickProfileMenuAction(page.locator('#profile-list .profile-row').first(), 'toggle');
-  await page.locator('#profile-list .profile-row').first().locator('[data-action="toggle"]').waitFor();
+  await page.waitForFunction(async () => {
+    const profiles = await (await fetch('/api/profiles')).json();
+    const profile = profiles.find(profile => profile.name === 'backup');
+    return profile && profile.state !== 'DISABLED';
+  });
 
   console.log('SMOKE: duplicate/malformed profile protection and deletion');
   await page.locator('#modal-files').setInputFiles({ name: 'duplicate-primary.conf', mimeType: 'text/plain', buffer: Buffer.from(config) });
