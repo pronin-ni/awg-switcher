@@ -293,6 +293,7 @@ try {
   await page.screenshot({ path: 'artifacts/automation-redesign/site-settings.png', fullPage: true });
   await page.locator('#site-add-button').click();
   if (!(await page.locator('#site-settings-error').textContent()).includes('Введите название')) throw new Error('empty custom site form did not explain why a site was not added');
+  await page.evaluate(() => Object.defineProperty(globalThis.crypto, 'randomUUID', { configurable: true, value: undefined }));
   await page.locator('[data-template-id="template-github"]').click();
   await page.locator('#site-editor-list .site-editor-row').waitFor();
   if ((await page.locator('#site-count-label').textContent()) !== '1/20') throw new Error('selecting a template did not add it to the selected-site list');
